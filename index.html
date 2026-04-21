@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BANRIO | Venta de Notas de Crédito SRI</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio">
+        <span class="brand-mark">B</span>
+        <span class="brand-copy">
+          <strong>BANRIO</strong>
+          <small>Venta de Notas de Crédito SRI</small>
+        </span>
+      </a>
+
+      <nav class="topnav">
+        <a href="#simulador">Simulador</a>
+        <a href="#flujo">Flujo</a>
+        <a href="#expediente">Expediente</a>
+        <a href="#arquitectura">Arquitectura</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="hero-copy">
+          <p class="eyebrow">Prototipo Front · BANRIO Casa de Valores</p>
+          <h1>Liquidez inmediata para la venta de notas de crédito SRI en una experiencia digital segura.</h1>
+          <p class="hero-text">
+            Este prototipo muestra el flujo del cliente desde la simulación de oferta hasta la carga documental
+            y el ingreso del expediente para revisión interna de BANRIO.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#simulador">Simular venta</a>
+            <a class="btn btn-secondary" href="#arquitectura">Ver arquitectura</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel">
+          <div class="hero-stat">
+            <span>Flujo objetivo</span>
+            <strong>8 etapas</strong>
+          </div>
+          <div class="hero-stat">
+            <span>Tipos de cliente</span>
+            <strong>Persona natural y jurídica</strong>
+          </div>
+          <div class="hero-stat">
+            <span>Estados operativos</span>
+            <strong>Cotizado a pagado</strong>
+          </div>
+        </aside>
+      </section>
+
+      <section class="summary-strip">
+        <article class="summary-card">
+          <h2>Qué resuelve</h2>
+          <p>Digitaliza cotización, aceptación, KYC, CRS/FATCA, carga documental y seguimiento de la negociación.</p>
+        </article>
+        <article class="summary-card">
+          <h2>Qué no sustituye</h2>
+          <p>No reemplaza al portal del SRI ni a la bolsa de valores; organiza y controla el proceso de BANRIO.</p>
+        </article>
+        <article class="summary-card">
+          <h2>Qué deja listo</h2>
+          <p>Una base visual y funcional para conectar luego con PHP, MySQL, firma electrónica y backoffice.</p>
+        </article>
+      </section>
+
+      <section class="section" id="simulador">
+        <div class="section-heading">
+          <p class="eyebrow">Pantalla 1 · Captación y Cotización</p>
+          <h2>Simulador / Calculadora de compra</h2>
+          <p>
+            El cliente registra sus datos básicos, selecciona el tipo de nota y obtiene una oferta estimada.
+            En producción, estos parámetros serán administrados por BANRIO desde el backoffice.
+          </p>
+        </div>
+
+        <div class="simulator-grid">
+          <form class="card form-card" id="quote-form">
+            <label>
+              Nombres y apellidos
+              <input type="text" id="fullName" placeholder="Ingrese el nombre completo" required>
+            </label>
+
+            <label>
+              Correo electrónico
+              <input type="email" id="email" placeholder="correo@ejemplo.com" required>
+            </label>
+
+            <label>
+              Teléfono
+              <input type="tel" id="phone" placeholder="0999999999" required>
+            </label>
+
+            <label>
+              Tipo de nota de crédito
+              <select id="noteType" required>
+                <option value="iva">Nota de crédito IVA</option>
+                <option value="isd">Nota de crédito ISD</option>
+                <option value="ncd">Otra nota de crédito desmaterializada</option>
+              </select>
+            </label>
+
+            <label>
+              Monto nominal de la nota
+              <input type="number" id="amount" min="1" step="0.01" placeholder="0.00" required>
+            </label>
+
+            <fieldset class="consent-box">
+              <legend>Tratamiento de datos personales</legend>
+              <label class="inline-option">
+                <input type="radio" name="privacy" value="si" checked>
+                Sí autorizo
+              </label>
+              <label class="inline-option">
+                <input type="radio" name="privacy" value="no">
+                No autorizo para fines comerciales
+              </label>
+              <p>
+                El uso del aplicativo no depende del consentimiento comercial. La operación y el expediente sí
+                requerirán el tratamiento necesario para fines contractuales y regulatorios.
+              </p>
+            </fieldset>
+
+            <button class="btn btn-primary btn-block" type="submit">Calcular valor a recibir</button>
+          </form>
+
+          <article class="card result-card" id="quote-result">
+            <p class="tag">Oferta estimada</p>
+            <h3>Calcula una cotización preliminar</h3>
+            <p>
+              La oferta mostrada es referencial y está sujeta a validación documental, revisión de cumplimiento
+              y confirmación operativa.
+            </p>
+
+            <div class="result-metric">
+              <span>Valor nominal</span>
+              <strong id="resultAmount">$0.00</strong>
+            </div>
+            <div class="result-metric">
+              <span>Precio estimado</span>
+              <strong id="resultRate">0.00%</strong>
+            </div>
+            <div class="result-metric highlight">
+              <span>Valor estimado a recibir</span>
+              <strong id="resultReceive">$0.00</strong>
+            </div>
+
+            <div class="offer-actions">
+              <button class="btn btn-primary" id="accept-offer" type="button" disabled>Aceptar oferta</button>
+              <button class="btn btn-ghost" id="decline-offer" type="button" disabled>No continuar</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="flujo">
+        <div class="section-heading">
+          <p class="eyebrow">Pantalla 2 · Flujo de Negociación</p>
+          <h2>Recorrido del cliente en el aplicativo</h2>
+          <p>
+            Este es el orden lógico del front del usuario. La idea es guiar, no abrumar: primero cotiza, luego acepta
+            y recién después se activa el expediente formal.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-step active">
+            <span>01</span>
+            <h3>Simulación</h3>
+            <p>Ingreso de datos básicos y cálculo referencial.</p>
+          </article>
+          <article class="timeline-step">
+            <span>02</span>
+            <h3>Aceptación de oferta</h3>
+            <p>El cliente confirma si desea seguir con la negociación.</p>
+          </article>
+          <article class="timeline-step">
+            <span>03</span>
+            <h3>Estado de cuenta SRI</h3>
+            <p>Adjunta el respaldo del saldo o título valor a negociar.</p>
+          </article>
+          <article class="timeline-step">
+            <span>04</span>
+            <h3>Registro del cliente</h3>
+            <p>Define si es persona natural o jurídica y completa sus datos.</p>
+          </article>
+          <article class="timeline-step">
+            <span>05</span>
+            <h3>KYC + CRS/FATCA</h3>
+            <p>Se recogen requisitos regulatorios y de cumplimiento.</p>
+          </article>
+          <article class="timeline-step">
+            <span>06</span>
+            <h3>Documentación</h3>
+            <p>Se suben soportes y formularios obligatorios.</p>
+          </article>
+          <article class="timeline-step">
+            <span>07</span>
+            <h3>Revisión interna BANRIO</h3>
+            <p>Cumplimiento y operaciones analizan el expediente.</p>
+          </article>
+          <article class="timeline-step">
+            <span>08</span>
+            <h3>Pago y cierre</h3>
+            <p>Liquidación, transferencia y confirmación al cliente.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="expediente">
+        <div class="section-heading">
+          <p class="eyebrow">Pantallas 3 a 7 · Expediente Digital</p>
+          <h2>Prototipo del registro guiado del cliente</h2>
+          <p>
+            El expediente se activa después de aceptar la oferta. Aquí simulamos el journey completo del usuario final.
+          </p>
+        </div>
+
+        <div class="wizard-shell">
+          <aside class="wizard-sidebar">
+            <button class="wizard-step is-current" data-step-target="0" type="button">1. Inicio del expediente</button>
+            <button class="wizard-step" data-step-target="1" type="button">2. Tipo de cliente</button>
+            <button class="wizard-step" data-step-target="2" type="button">3. Formulario KYC</button>
+            <button class="wizard-step" data-step-target="3" type="button">4. CRS / FATCA</button>
+            <button class="wizard-step" data-step-target="4" type="button">5. Documentos</button>
+            <button class="wizard-step" data-step-target="5" type="button">6. Confirmación</button>
+          </aside>
+
+          <div class="wizard-content card">
+            <section class="wizard-panel is-visible" data-step="0">
+              <p class="tag">Inicio del expediente</p>
+              <h3>Resumen de la solicitud</h3>
+              <div class="summary-grid">
+                <div>
+                  <span>Cliente</span>
+                  <strong id="summaryName">Pendiente</strong>
+                </div>
+                <div>
+                  <span>Correo</span>
+                  <strong id="summaryEmail">Pendiente</strong>
+                </div>
+                <div>
+                  <span>Teléfono</span>
+                  <strong id="summaryPhone">Pendiente</strong>
+                </div>
+                <div>
+                  <span>Tipo de nota</span>
+                  <strong id="summaryNoteType">Pendiente</strong>
+                </div>
+                <div>
+                  <span>Monto nominal</span>
+                  <strong id="summaryAmount">$0.00</strong>
+                </div>
+                <div>
+                  <span>Oferta estimada</span>
+                  <strong id="summaryOffer">$0.00</strong>
+                </div>
+              </div>
+
+              <label>
+                Adjuntar estado de cuenta del SRI
+                <input type="file" accept=".pdf,.jpg,.jpeg,.png">
+              </label>
+
+              <label>
+                Observación del cliente
+                <textarea rows="4" placeholder="Ejemplo: la nota corresponde a devolución de IVA exportador y deseo venderla esta semana."></textarea>
+              </label>
+            </section>
+
+            <section class="wizard-panel" data-step="1">
+              <p class="tag">Tipo de cliente</p>
+              <h3>Selecciona la ruta regulatoria</h3>
+              <div class="type-toggle">
+                <label class="type-option active" data-client-choice="pn">
+                  <input type="radio" name="clientType" value="pn" checked>
+                  <span>Persona natural</span>
+                  <small>Formulario KYC PN + CRS/FATCA PN</small>
+                </label>
+
+                <label class="type-option" data-client-choice="pj">
+                  <input type="radio" name="clientType" value="pj">
+                  <span>Persona jurídica</span>
+                  <small>Formulario KYC PJ + CRS/FATCA PJ</small>
+                </label>
+              </div>
+            </section>
+
+            <section class="wizard-panel" data-step="2">
+              <p class="tag">Formulario KYC</p>
+              <h3>Datos de conocimiento del cliente</h3>
+
+              <div class="dynamic-block is-visible" data-client-panel="pn">
+                <div class="form-grid">
+                  <label>
+                    Tipo de identificación
+                    <select>
+                      <option>Cédula</option>
+                      <option>Pasaporte</option>
+                      <option>RUC</option>
+                    </select>
+                  </label>
+                  <label>
+                    Número de identificación
+                    <input type="text" placeholder="0912345678">
+                  </label>
+                  <label>
+                    Actividad económica
+                    <input type="text" placeholder="Actividad principal">
+                  </label>
+                  <label>
+                    Correo de contacto
+                    <input type="email" placeholder="cliente@correo.com">
+                  </label>
+                  <label>
+                    Cuenta bancaria
+                    <input type="text" placeholder="Banco y número de cuenta">
+                  </label>
+                  <label>
+                    Ingresos mensuales estimados
+                    <input type="number" min="0" step="0.01" placeholder="0.00">
+                  </label>
+                </div>
+
+                <div class="alert-box">
+                  <strong>Validaciones KYC PN</strong>
+                  <p>Debe contemplar PEP, cónyuge/conviviente, beneficiario final, certificado bancario y servicio básico.</p>
+                </div>
+              </div>
+
+              <div class="dynamic-block" data-client-panel="pj">
+                <div class="form-grid">
+                  <label>
+                    Razón social
+                    <input type="text" placeholder="Empresa S.A.">
+                  </label>
+                  <label>
+                    RUC
+                    <input type="text" placeholder="1799999999001">
+                  </label>
+                  <label>
+                    Actividad económica
+                    <input type="text" placeholder="Actividad principal">
+                  </label>
+                  <label>
+                    Representante legal
+                    <input type="text" placeholder="Nombres y apellidos">
+                  </label>
+                  <label>
+                    Correo institucional
+                    <input type="email" placeholder="contacto@empresa.com">
+                  </label>
+                  <label>
+                    Contacto autorizado
+                    <input type="text" placeholder="Nombre del contacto">
+                  </label>
+                </div>
+
+                <div class="alert-box">
+                  <strong>Validaciones KYC PJ</strong>
+                  <p>Debe incluir accionistas/socios, beneficiario final, nombramiento, estatutos, estados financieros y datos del representante legal.</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="wizard-panel" data-step="3">
+              <p class="tag">CRS / FATCA</p>
+              <h3>Autocertificación fiscal</h3>
+
+              <div class="dynamic-block is-visible" data-client-panel="pn">
+                <div class="form-grid">
+                  <label>
+                    País de residencia fiscal
+                    <input type="text" value="Ecuador">
+                  </label>
+                  <label>
+                    ¿Es persona estadounidense para fines fiscales?
+                    <select>
+                      <option>No</option>
+                      <option>Sí</option>
+                    </select>
+                  </label>
+                  <label>
+                    ¿Tiene otra residencia fiscal?
+                    <select>
+                      <option>No</option>
+                      <option>Sí</option>
+                    </select>
+                  </label>
+                  <label>
+                    NIF / TIN
+                    <input type="text" placeholder="Número de identificación fiscal">
+                  </label>
+                </div>
+              </div>
+
+              <div class="dynamic-block" data-client-panel="pj">
+                <div class="form-grid">
+                  <label>
+                    País de constitución
+                    <input type="text" value="Ecuador">
+                  </label>
+                  <label>
+                    Tipo de sociedad
+                    <select>
+                      <option>Entidad no financiera activa</option>
+                      <option>Entidad no financiera pasiva</option>
+                      <option>Institución financiera</option>
+                      <option>Entidad gubernamental / sin fines de lucro</option>
+                    </select>
+                  </label>
+                  <label>
+                    ¿Tiene residencia fiscal en otro país?
+                    <select>
+                      <option>No</option>
+                      <option>Sí</option>
+                    </select>
+                  </label>
+                  <label>
+                    Persona que ejerce el control
+                    <input type="text" placeholder="Nombre del controlador o beneficiario final">
+                  </label>
+                </div>
+              </div>
+            </section>
+
+            <section class="wizard-panel" data-step="4">
+              <p class="tag">Documentos</p>
+              <h3>Checklist documental</h3>
+
+              <div class="dynamic-block is-visible" data-client-panel="pn">
+                <ul class="checklist">
+                  <li>Documento de identificación</li>
+                  <li>Papeleta de votación</li>
+                  <li>Documento de identificación del cónyuge o conviviente, si aplica</li>
+                  <li>Recibo de servicio básico</li>
+                  <li>Certificado bancario</li>
+                  <li>Formulario KYC PN firmado</li>
+                  <li>Formulario CRS/FATCA PN firmado</li>
+                </ul>
+              </div>
+
+              <div class="dynamic-block" data-client-panel="pj">
+                <ul class="checklist">
+                  <li>RUC</li>
+                  <li>Documento de identificación de firmas autorizadas</li>
+                  <li>Papeleta de votación de representantes o apoderados</li>
+                  <li>Nómina actualizada de accionistas o socios</li>
+                  <li>Nombramiento o poder</li>
+                  <li>Estados financieros del año anterior</li>
+                  <li>Estatutos vigentes y escritura de constitución</li>
+                  <li>Certificado de cumplimiento de obligaciones y existencia legal</li>
+                  <li>Formulario KYC PJ firmado</li>
+                  <li>Formulario CRS/FATCA PJ firmado</li>
+                </ul>
+              </div>
+
+              <label>
+                Cargar soporte(s)
+                <input type="file" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+              </label>
+            </section>
+
+            <section class="wizard-panel" data-step="5">
+              <p class="tag">Confirmación</p>
+              <h3>Solicitud lista para revisión BANRIO</h3>
+              <div class="status-card">
+                <span class="status-badge">Estado inicial: Documentos pendientes de revisión</span>
+                <p>
+                  Una vez enviado el expediente, el caso debe pasar por cumplimiento y luego por operaciones.
+                  Si BANRIO aprueba el caso, se activará la generación de la orden del cliente y contrato de comisión mercantil.
+                </p>
+              </div>
+
+              <div class="next-phase-grid">
+                <article>
+                  <h4>Cumplimiento</h4>
+                  <p>Revisión KYC, PEP, beneficiario final, CRS/FATCA y listas de control.</p>
+                </article>
+                <article>
+                  <h4>Operaciones</h4>
+                  <p>Validación de título, precio final, negociación y liquidación.</p>
+                </article>
+                <article>
+                  <h4>Pago</h4>
+                  <p>Transferencia, carga de comprobante y cierre del expediente.</p>
+                </article>
+              </div>
+            </section>
+
+            <div class="wizard-actions">
+              <button class="btn btn-ghost" type="button" id="prev-step">Anterior</button>
+              <button class="btn btn-primary" type="button" id="next-step">Siguiente</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section architecture" id="arquitectura">
+        <div class="section-heading">
+          <p class="eyebrow">Arquitectura Funcional Completa</p>
+          <h2>Pantallas, módulos y separación front / back</h2>
+          <p>
+            Aunque en esta etapa solo estamos maquetando el front del cliente, el sistema completo debe plantearse
+            como dos aplicativos conectados por el expediente y los estados de la operación.
+          </p>
+        </div>
+
+        <div class="architecture-grid">
+          <article class="card architecture-card">
+            <h3>Aplicativo Cliente (Front)</h3>
+            <ul>
+              <li>Landing informativa y captación.</li>
+              <li>Simulador de oferta.</li>
+              <li>Aceptación o rechazo de negociación.</li>
+              <li>Expediente digital del cliente.</li>
+              <li>Formularios KYC por tipo de cliente.</li>
+              <li>CRS/FATCA por tipo de cliente.</li>
+              <li>Carga de documentos.</li>
+              <li>Seguimiento del estado del trámite.</li>
+            </ul>
+          </article>
+
+          <article class="card architecture-card">
+            <h3>Aplicativo BANRIO (Backoffice)</h3>
+            <ul>
+              <li>Dashboard de operaciones.</li>
+              <li>Bandeja de cumplimiento.</li>
+              <li>Bandeja de observaciones y subsanación.</li>
+              <li>Motor interno de pricing.</li>
+              <li>Gestor documental y plantillas.</li>
+              <li>Gestión de estados del caso.</li>
+              <li>Registro de negociación, pago y liquidación.</li>
+              <li>Bitácora y auditoría.</li>
+            </ul>
+          </article>
+
+          <article class="card architecture-card">
+            <h3>Módulos Transversales</h3>
+            <ul>
+              <li>Usuarios, roles y permisos.</li>
+              <li>Parámetros comerciales por tipo de nota y monto.</li>
+              <li>Catálogo documental PN/PJ.</li>
+              <li>Notificaciones por correo y panel.</li>
+              <li>Trazabilidad de acciones y responsables.</li>
+              <li>Políticas de privacidad y consentimientos.</li>
+              <li>Repositorio de formularios y contratos.</li>
+              <li>Reportes operativos y regulatorios.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="screens-table card">
+          <div class="table-header">
+            <h3>Mapa de pantallas propuesto</h3>
+            <a class="doc-link" href="docs/arquitectura-funcional.md">Ver documento funcional completo</a>
+          </div>
+
+          <div class="table-grid">
+            <div class="table-row table-row-head">
+              <span>Aplicativo</span>
+              <span>Pantalla / módulo</span>
+              <span>Objetivo</span>
+            </div>
+            <div class="table-row">
+              <span>Front</span>
+              <span>Home / Landing</span>
+              <span>Captar clientes, explicar beneficios, mostrar requisitos y activar simulación.</span>
+            </div>
+            <div class="table-row">
+              <span>Front</span>
+              <span>Simulador</span>
+              <span>Calcular oferta estimada con lógica referencial.</span>
+            </div>
+            <div class="table-row">
+              <span>Front</span>
+              <span>Expediente digital</span>
+              <span>Reunir datos del cliente, formularios y soportes.</span>
+            </div>
+            <div class="table-row">
+              <span>Front</span>
+              <span>Seguimiento del caso</span>
+              <span>Mostrar estado: recibido, en revisión, aprobado, negociado, pagado.</span>
+            </div>
+            <div class="table-row">
+              <span>Back</span>
+              <span>Dashboard</span>
+              <span>Vista general de casos, alertas, vencimientos y pendientes.</span>
+            </div>
+            <div class="table-row">
+              <span>Back</span>
+              <span>Cumplimiento</span>
+              <span>Aprobar, observar o rechazar expedientes regulatorios.</span>
+            </div>
+            <div class="table-row">
+              <span>Back</span>
+              <span>Operaciones</span>
+              <span>Confirmar precio, negociar, registrar pago y liquidar.</span>
+            </div>
+            <div class="table-row">
+              <span>Back</span>
+              <span>Configuración</span>
+              <span>Actualizar tablas de pricing, documentos y parámetros del sistema.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
