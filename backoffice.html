@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backoffice BANRIO | Notas de Credito SRI</title>
+  <link rel="stylesheet" href="assets/css/banrio-suite.css">
+</head>
+<body class="backoffice-page">
+  <div class="suite-shell">
+    <header class="suite-header">
+      <a class="suite-brand" href="index.html">
+        <span class="suite-brand-mark">B</span>
+        <span class="suite-brand-copy">
+          <strong>BANRIO</strong>
+          <small>Backoffice · Cumplimiento, operaciones y pricing</small>
+        </span>
+      </a>
+
+      <nav class="suite-nav">
+        <a href="index.html">Hub</a>
+        <a href="cliente.html">Cliente</a>
+        <a href="backoffice.html" class="active-link">Backoffice</a>
+        <a href="docs/arquitectura-funcional.md">Arquitectura</a>
+      </nav>
+    </header>
+
+    <main class="workspace-layout">
+      <aside class="journey-rail glass-panel backoffice-nav">
+        <div class="rail-copy">
+          <p class="eyebrow">Backoffice BANRIO</p>
+          <h1>Panel interno para revisar expedientes, configurar pricing y controlar el flujo operativo.</h1>
+          <p>Los casos enviados desde la app del cliente se registran localmente para este prototipo.</p>
+        </div>
+
+        <div class="backoffice-menu">
+          <button class="menu-link is-current" type="button" data-view="dashboard">Dashboard</button>
+          <button class="menu-link" type="button" data-view="cases">Bandeja de casos</button>
+          <button class="menu-link" type="button" data-view="pricing">Motor de pricing</button>
+          <button class="menu-link" type="button" data-view="documents">Control documental</button>
+          <button class="menu-link" type="button" data-view="audit">Auditoria</button>
+        </div>
+      </aside>
+
+      <section class="workspace-main">
+        <section class="workspace-hero glass-panel">
+          <div>
+            <p class="eyebrow">Control operativo</p>
+            <h2>Prototipo del aplicativo interno de BANRIO</h2>
+            <p>
+              Esta vista centraliza metricas, bandejas, detalle del expediente, configuracion comercial y trazabilidad.
+            </p>
+          </div>
+
+          <div class="summary-chips">
+            <div class="chip-card">
+              <span>Casos totales</span>
+              <strong id="total-cases-chip">0</strong>
+            </div>
+            <div class="chip-card">
+              <span>En cumplimiento</span>
+              <strong id="compliance-cases-chip">0</strong>
+            </div>
+            <div class="chip-card">
+              <span>En operaciones</span>
+              <strong id="operations-cases-chip">0</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="stage-panel glass-panel is-active" data-view="dashboard">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Vista 1</p>
+              <h2>Dashboard ejecutivo</h2>
+            </div>
+            <span class="status-pill">Monitoreo del proceso</span>
+          </div>
+
+          <div class="metric-grid" id="dashboard-metrics"></div>
+
+          <div class="two-column">
+            <div class="insight-card">
+              <p class="card-kicker">Estados activos</p>
+              <h3>Distribucion de expedientes</h3>
+              <div id="state-distribution" class="review-stack"></div>
+            </div>
+
+            <div class="insight-card">
+              <p class="card-kicker">Alertas</p>
+              <h3>Eventos destacados</h3>
+              <ul class="activity-feed" id="alert-feed"></ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="stage-panel glass-panel" data-view="cases">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Vista 2</p>
+              <h2>Bandeja de casos y ficha operativa</h2>
+            </div>
+            <span class="status-pill">Cumplimiento y operaciones</span>
+          </div>
+
+          <div class="filter-row">
+            <label>
+              Filtrar por estado
+              <select id="case-filter-state">
+                <option value="all">Todos</option>
+                <option value="Cotizado">Cotizado</option>
+                <option value="Oferta aceptada">Oferta aceptada</option>
+                <option value="En revision de cumplimiento">En revision de cumplimiento</option>
+                <option value="Observado">Observado</option>
+                <option value="Aprobado cumplimiento">Aprobado cumplimiento</option>
+                <option value="En operaciones">En operaciones</option>
+                <option value="Pagado">Pagado</option>
+              </select>
+            </label>
+
+            <label>
+              Buscar cliente
+              <input type="text" id="case-search" placeholder="Nombre, correo o codigo">
+            </label>
+          </div>
+
+          <div class="two-column">
+            <div class="table-card">
+              <div class="table-shell">
+                <div class="table-header-row">
+                  <span>Codigo</span>
+                  <span>Cliente</span>
+                  <span>Estado</span>
+                  <span>Monto</span>
+                </div>
+                <div id="case-table-body"></div>
+              </div>
+            </div>
+
+            <div class="insight-card" id="case-detail-card">
+              <p class="card-kicker">Ficha del expediente</p>
+              <h3 id="detail-title">Selecciona un caso</h3>
+              <div id="case-detail-body" class="review-stack"></div>
+              <div class="button-row">
+                <button class="secondary-btn" type="button" id="mark-observed-button">Marcar observado</button>
+                <button class="primary-btn" type="button" id="mark-approved-button">Aprobar cumplimiento</button>
+                <button class="ghost-btn" type="button" id="move-operations-button">Pasar a operaciones</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="stage-panel glass-panel" data-view="pricing">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Vista 3</p>
+              <h2>Motor de pricing</h2>
+            </div>
+            <span class="status-pill">Configurable por BANRIO</span>
+          </div>
+
+          <p class="note-text">
+            Estos valores alimentan la calculadora del front del cliente en este prototipo si las paginas comparten el mismo almacenamiento local del navegador.
+          </p>
+
+          <div id="pricing-editor" class="dynamic-form-stack"></div>
+
+          <div class="button-row">
+            <button class="primary-btn" type="button" id="save-pricing-button">Guardar parametros comerciales</button>
+            <button class="secondary-btn" type="button" id="reset-pricing-button">Restaurar defaults</button>
+          </div>
+        </section>
+
+        <section class="stage-panel glass-panel" data-view="documents">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Vista 4</p>
+              <h2>Control documental y comunicaciones</h2>
+            </div>
+            <span class="status-pill">Checklist y notificaciones</span>
+          </div>
+
+          <div class="two-column">
+            <div class="insight-card">
+              <p class="card-kicker">Checklist regulatorio</p>
+              <h3>Documentos minimos esperados</h3>
+              <div id="document-rules" class="review-stack"></div>
+            </div>
+
+            <div class="insight-card">
+              <p class="card-kicker">Comunicaciones</p>
+              <h3>Cola de correos del prototipo</h3>
+              <div id="mail-queue" class="review-stack"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="stage-panel glass-panel" data-view="audit">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Vista 5</p>
+              <h2>Auditoria y bitacora</h2>
+            </div>
+            <span class="status-pill">Trazabilidad</span>
+          </div>
+
+          <div class="two-column">
+            <div class="insight-card">
+              <p class="card-kicker">Bitacora reciente</p>
+              <h3>Eventos del sistema</h3>
+              <ul class="activity-feed" id="audit-feed"></ul>
+            </div>
+
+            <div class="insight-card">
+              <p class="card-kicker">Supuestos del prototipo</p>
+              <h3>Lo que queda para fase backend</h3>
+              <ul class="feature-list tight-list">
+                <li>Persistencia real en MySQL y carga binaria de adjuntos.</li>
+                <li>Envio automatico de correos mediante servicio transaccional.</li>
+                <li>Roles, permisos, autenticacion interna y trazabilidad de usuario.</li>
+                <li>Generacion de PDFs, integracion operativa y reportes regulatorios.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <aside class="workspace-side">
+        <section class="glass-panel side-panel">
+          <p class="card-kicker">Responsables</p>
+          <h3>Roles visibles</h3>
+          <ul class="feature-list tight-list">
+            <li>Oficial de Cumplimiento</li>
+            <li>Operador de Valores</li>
+            <li>Operaciones</li>
+            <li>Administrador</li>
+          </ul>
+        </section>
+
+        <section class="glass-panel side-panel">
+          <p class="card-kicker">Estados del flujo</p>
+          <h3>Workflow sugerido</h3>
+          <ul class="activity-feed compact-feed" id="state-flow-feed"></ul>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="assets/js/backoffice.js"></script>
+</body>
+</html>

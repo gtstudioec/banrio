@@ -1,5 +1,29 @@
 # Arquitectura Funcional del Sistema
 
+## Estado actual del prototipo
+
+En esta segunda iteracion el proyecto ya se encuentra dividido en dos prototipos visibles:
+
+1. `index.html`
+   Hub de entrada para la suite.
+2. `cliente.html`
+   Aplicativo del cliente con journey completo.
+3. `backoffice.html`
+   Aplicativo interno de BANRIO.
+
+El prototipo sigue siendo `HTML5 + CSS + JavaScript`, sin `PHP` ni `MySQL`, pero ya incorpora:
+
+- Guardado parcial local del expediente.
+- Creacion de cuenta demo e inicio de sesion.
+- Paso expreso de aceptacion del Contrato Comercial de Servicios Electronicos.
+- Formularios KYC completos para persona natural y juridica.
+- Formularios CRS/FATCA completos para persona natural y juridica.
+- Validacion de cedula ecuatoriana en campos relevantes.
+- Checklist documental con carga multiple de archivos por item.
+- Preparacion del correo de cotizacion al cliente.
+- Preparacion del correo a cumplimiento BANRIO.
+- Backoffice con bandeja de casos, pricing y auditoria.
+
 ## Visión general
 
 El sistema debe plantearse como dos aplicativos conectados:
@@ -29,6 +53,9 @@ Digitalizar el proceso de venta de notas de crédito SRI para personas naturales
 
 - `Landing / Home`
 - `Simulador de oferta`
+- `Envio de cotizacion por correo`
+- `Registro e inicio de sesion`
+- `Aceptacion de contrato comercial de servicios electronicos`
 - `Aceptación o rechazo`
 - `Expediente digital`
 - `Formulario KYC Persona Natural`
@@ -36,6 +63,8 @@ Digitalizar el proceso de venta de notas de crédito SRI para personas naturales
 - `CRS/FATCA Persona Natural`
 - `CRS/FATCA Persona Jurídica`
 - `Carga documental`
+- `Guardado parcial de expediente`
+- `Destino del dinero`
 - `Confirmación y seguimiento`
 - `Política de privacidad y consentimiento`
 
@@ -53,31 +82,40 @@ Digitalizar el proceso de venta de notas de crédito SRI para personas naturales
 4. `Decisión del cliente`
    Objetivo: permitir aceptar o no la oferta preliminar.
 
-5. `Inicio de expediente`
+5. `Registro / Login`
+   Objetivo: obligar la creacion o identificacion del cliente antes de iniciar la negociacion.
+
+6. `Aceptacion del contrato de servicios electronicos`
+   Objetivo: aceptar el contrato comercial requerido para usar canales telematicos y medios electronicos.
+
+7. `Inicio de expediente`
    Objetivo: consolidar resumen de la solicitud y adjuntar el estado de cuenta SRI.
 
-6. `Selección de tipo de cliente`
+8. `Selección de tipo de cliente`
    Objetivo: activar la ruta regulatoria de persona natural o jurídica.
 
-7. `KYC Persona Natural`
+9. `KYC Persona Natural`
    Objetivo: recolectar datos personales, actividad económica, cuenta bancaria, PEP, beneficiario final y datos relacionados.
 
-8. `KYC Persona Jurídica`
+10. `KYC Persona Jurídica`
    Objetivo: recolectar razón social, RUC, actividad económica, representante legal, accionistas, beneficiario final, contactos y referencias.
 
-9. `CRS/FATCA Persona Natural`
+11. `CRS/FATCA Persona Natural`
    Objetivo: autocertificación de residencia fiscal y declaración FATCA.
 
-10. `CRS/FATCA Persona Jurídica`
+12. `CRS/FATCA Persona Jurídica`
     Objetivo: residencia fiscal, tipo de sociedad, controlantes y condiciones FATCA/CRS.
 
-11. `Carga de documentos`
+13. `Carga de documentos`
     Objetivo: permitir al cliente cargar respaldos obligatorios según tipo de cliente.
 
-12. `Confirmación de envío`
+14. `Destino del dinero`
+    Objetivo: registrar la finalidad declarada por el cliente para usar la liquidez.
+
+15. `Confirmación de envío`
     Objetivo: informar que el expediente pasó a revisión interna.
 
-13. `Seguimiento del caso`
+16. `Seguimiento del caso`
     Objetivo: consultar el estado del trámite y los requerimientos pendientes.
 
 ### 2. Aplicativo BANRIO (Backoffice)
@@ -97,6 +135,7 @@ Digitalizar el proceso de venta de notas de crédito SRI para personas naturales
 - `Auditoría y trazabilidad`
 - `Catálogos y parámetros`
 - `Reportes`
+- `Cola de comunicaciones`
 
 #### Pantallas del backoffice
 
@@ -136,6 +175,9 @@ Digitalizar el proceso de venta de notas de crédito SRI para personas naturales
 12. `Configuración`
     Objetivo: usuarios, roles, catálogos, checklist documental, textos legales y notificaciones.
 
+13. `Comunicaciones`
+    Objetivo: registrar correos de cotizacion y envio a cumplimiento.
+
 ## Roles propuestos
 
 ### Externos
@@ -157,27 +199,35 @@ Digitalizar el proceso de venta de notas de crédito SRI para personas naturales
 1. El cliente entra al front.
 2. Realiza simulación con monto y tipo de nota.
 3. El sistema calcula oferta estimada.
-4. El cliente acepta o rechaza.
-5. Si acepta, se abre expediente digital.
-6. El cliente adjunta estado de cuenta del SRI.
-7. El cliente selecciona si es persona natural o jurídica.
-8. Completa KYC correspondiente.
-9. Completa CRS/FATCA correspondiente.
-10. Adjunta documentos obligatorios.
-11. El caso se registra con estado `documentos pendientes de revisión`.
-12. Cumplimiento revisa el expediente.
-13. Si falta información, el caso pasa a `observado`.
-14. Si aprueba cumplimiento, pasa a `aprobado cumplimiento`.
-15. Operaciones valida condiciones finales y negociación.
-16. Se generan documentos contractuales finales.
-17. Se ejecuta la venta y se registra el pago.
-18. El expediente se marca como `cerrado`.
+4. Se prepara el correo de cotización al cliente.
+5. El cliente acepta o rechaza.
+6. Si acepta, debe crear su cuenta o iniciar sesión.
+7. Luego acepta el contrato comercial de servicios electrónicos.
+8. Se abre expediente digital.
+9. El cliente adjunta estado de cuenta del SRI.
+10. El cliente selecciona si es persona natural o jurídica.
+11. Completa KYC correspondiente.
+12. Completa CRS/FATCA correspondiente.
+13. Adjunta documentos obligatorios.
+14. Declara el destino del dinero.
+15. El expediente queda guardable parcialmente.
+16. El cliente envía el caso a cumplimiento.
+17. Se prepara el correo al responsable de cumplimiento.
+18. Cumplimiento revisa el expediente.
+19. Si falta información, el caso pasa a `observado`.
+20. Si aprueba cumplimiento, pasa a `aprobado cumplimiento`.
+21. Operaciones valida condiciones finales y negociación.
+22. Se generan documentos contractuales finales.
+23. Se ejecuta la venta y se registra el pago.
+24. El expediente se marca como `cerrado`.
 
 ## Estados del proceso recomendados
 
 - `lead`
 - `cotizado`
 - `oferta_aceptada`
+- `cuenta_creada`
+- `cuenta_activa`
 - `expediente_iniciado`
 - `documentos_pendientes_revision`
 - `observado`

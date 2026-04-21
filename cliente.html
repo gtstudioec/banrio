@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App Cliente BANRIO | Venta de Notas de Credito SRI</title>
+  <link rel="stylesheet" href="assets/css/banrio-suite.css">
+</head>
+<body class="customer-page">
+  <div class="suite-shell">
+    <header class="suite-header">
+      <a class="suite-brand" href="index.html">
+        <span class="suite-brand-mark">B</span>
+        <span class="suite-brand-copy">
+          <strong>BANRIO</strong>
+          <small>App Cliente · Venta de notas de credito SRI</small>
+        </span>
+      </a>
+
+      <nav class="suite-nav">
+        <a href="index.html">Hub</a>
+        <a href="cliente.html" class="active-link">Cliente</a>
+        <a href="backoffice.html">Backoffice</a>
+        <a href="assets/docs/contrato-servicios-electronicos.pdf" target="_blank" rel="noopener">Contrato</a>
+      </nav>
+    </header>
+
+    <main class="workspace-layout">
+      <aside class="journey-rail glass-panel">
+        <div class="rail-copy">
+          <p class="eyebrow">Journey del cliente</p>
+          <h1>Flujo completo desde la cotizacion hasta la revision de cumplimiento.</h1>
+          <p>
+            Este prototipo guarda borradores localmente en el navegador y deja listos los pasos para la siguiente fase con backend real.
+          </p>
+        </div>
+
+        <div class="step-list" id="step-list"></div>
+
+        <div class="rail-utility">
+          <button class="secondary-btn wide-btn" id="save-draft-button" type="button">Guardar borrador</button>
+          <button class="ghost-btn wide-btn" id="resume-draft-button" type="button">Cargar borrador local</button>
+        </div>
+      </aside>
+
+      <section class="workspace-main">
+        <section class="workspace-hero glass-panel">
+          <div>
+            <p class="eyebrow">App Cliente BANRIO</p>
+            <h2>Venta digital de notas de credito SRI</h2>
+            <p>
+              Cotiza tu nota de credito, crea tu cuenta, acepta el contrato de servicios electronicos y completa tu expediente
+              para que BANRIO revise la apertura y la negociacion.
+            </p>
+          </div>
+
+          <div class="summary-chips">
+            <div class="chip-card">
+              <span>Estado de la solicitud</span>
+              <strong id="request-status-chip">Sin iniciar</strong>
+            </div>
+            <div class="chip-card">
+              <span>Cliente logueado</span>
+              <strong id="session-chip">No</strong>
+            </div>
+            <div class="chip-card">
+              <span>Tipo de cliente</span>
+              <strong id="client-type-chip">Pendiente</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="stage-panel glass-panel is-active" data-stage="quote">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Paso 1</p>
+              <h2>Calculadora y cotizacion inicial</h2>
+            </div>
+            <span class="status-pill">Cotizacion preliminar</span>
+          </div>
+
+          <div class="two-column">
+            <form class="stack-form" id="quote-form">
+              <label>
+                Nombres y apellidos
+                <input type="text" id="quote-full-name" placeholder="Ingrese el nombre completo" required>
+              </label>
+
+              <label>
+                Correo electronico
+                <input type="email" id="quote-email" placeholder="cliente@correo.com" required>
+              </label>
+
+              <label>
+                Telefono celular
+                <input type="tel" id="quote-phone" placeholder="0999999999" required>
+              </label>
+
+              <label>
+                Tipo de nota de credito
+                <select id="quote-note-type" required>
+                  <option value="iva">Nota de credito IVA</option>
+                  <option value="isd">Nota de credito ISD</option>
+                  <option value="ncd">Otra nota de credito desmaterializada</option>
+                </select>
+              </label>
+
+              <label>
+                Monto nominal a negociar
+                <input type="number" id="quote-amount" min="1" step="0.01" placeholder="0.00" required>
+              </label>
+
+              <label>
+                Autorizacion de datos personales
+                <select id="quote-privacy">
+                  <option value="si">Si autorizo contacto y seguimiento comercial</option>
+                  <option value="no">No autorizo uso comercial, solo operativo y regulatorio</option>
+                </select>
+              </label>
+
+              <button class="primary-btn" type="submit">Calcular cotizacion</button>
+            </form>
+
+            <div class="insight-card quote-result-card">
+              <p class="card-kicker">Oferta estimada</p>
+              <h3>Cotizacion referencial BANRIO</h3>
+              <div class="metric-stack">
+                <div class="metric-line">
+                  <span>Valor nominal</span>
+                  <strong id="quote-result-amount">$0.00</strong>
+                </div>
+                <div class="metric-line">
+                  <span>Precio estimado</span>
+                  <strong id="quote-result-rate">0.00%</strong>
+                </div>
+                <div class="metric-line highlight-line">
+                  <span>Valor estimado a recibir</span>
+                  <strong id="quote-result-receive">$0.00</strong>
+                </div>
+              </div>
+
+              <p class="note-text">
+                La cotizacion es preliminar y se confirma luego de revisar estado de cuenta SRI, cumplimiento y condiciones operativas.
+              </p>
+
+              <div class="button-row">
+                <button class="primary-btn" type="button" id="accept-quote-button" disabled>Aceptar y continuar</button>
+                <button class="ghost-btn" type="button" id="decline-quote-button" disabled>No continuar</button>
+              </div>
+
+              <div class="email-preview" id="quote-email-preview">
+                <div class="email-preview-head">
+                  <strong>Correo de cotizacion al cliente</strong>
+                  <a class="text-link" id="quote-email-link" href="#">Abrir borrador</a>
+                </div>
+                <p id="quote-email-subject">Aun no se ha generado la cotizacion.</p>
+                <textarea id="quote-email-body" rows="6" readonly></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="stage-panel glass-panel" data-stage="account">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Paso 2</p>
+              <h2>Crear cuenta o iniciar sesion</h2>
+            </div>
+            <span class="status-pill">Requisito para iniciar negociacion</span>
+          </div>
+
+          <div class="two-column">
+            <div class="auth-card">
+              <div class="segmented-tabs">
+                <button class="segment-button is-active" type="button" data-auth-mode="register">Crear cuenta</button>
+                <button class="segment-button" type="button" data-auth-mode="login">Iniciar sesion</button>
+              </div>
+
+              <form class="stack-form auth-form is-visible" id="register-form" data-auth-form="register">
+                <label>
+                  Nombre completo
+                  <input type="text" id="register-name" placeholder="Nombre del titular o representante" required>
+                </label>
+                <label>
+                  Correo electronico
+                  <input type="email" id="register-email" placeholder="correo@empresa.com" required>
+                </label>
+                <label>
+                  Celular
+                  <input type="tel" id="register-phone" placeholder="0999999999" required>
+                </label>
+                <label>
+                  Contrasena demo
+                  <input type="password" id="register-password" placeholder="Minimo 6 caracteres" required>
+                </label>
+                <label class="checkbox-line">
+                  <input type="checkbox" id="register-privacy" checked>
+                  <span>Autorizo a BANRIO a crear mi cuenta demo y guardar el borrador local de mi expediente.</span>
+                </label>
+                <button class="primary-btn" type="submit">Crear cuenta BANRIO</button>
+              </form>
+
+              <form class="stack-form auth-form" id="login-form" data-auth-form="login">
+                <label>
+                  Correo electronico
+                  <input type="email" id="login-email" placeholder="correo@empresa.com" required>
+                </label>
+                <label>
+                  Contrasena demo
+                  <input type="password" id="login-password" placeholder="Contrasena de acceso" required>
+                </label>
+                <button class="primary-btn" type="submit">Iniciar sesion</button>
+              </form>
+            </div>
+
+            <div class="insight-card">
+              <p class="card-kicker">Sesion del cliente</p>
+              <h3>Estado de acceso</h3>
+              <div class="metric-stack compact">
+                <div class="metric-line">
+                  <span>Usuario actual</span>
+                  <strong id="auth-current-user">No autenticado</strong>
+                </div>
+                <div class="metric-line">
+                  <span>Correo asociado</span>
+                  <strong id="auth-current-email">-</strong>
+                </div>
+                <div class="metric-line">
+                  <span>Borrador</span>
+                  <strong id="auth-draft-status">Sin guardar</strong>
+                </div>
+              </div>
+
+              <p class="note-text">
+                Si ya habias empezado el expediente, al iniciar sesion podras retomarlo y seguir desde el punto donde lo dejaste.
+              </p>
+
+              <div class="button-row">
+                <button class="secondary-btn" type="button" id="logout-button">Cerrar sesion</button>
+                <button class="ghost-btn" type="button" id="go-contract-button">Continuar al contrato</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="stage-panel glass-panel" data-stage="contract">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Paso 3</p>
+              <h2>Contrato comercial de servicios electronicos</h2>
+            </div>
+            <span class="status-pill">Apertura de cuenta</span>
+          </div>
+
+          <div class="two-column">
+            <div class="insight-card contract-summary">
+              <p class="card-kicker">Resumen contractual</p>
+              <h3>Condiciones principales del contrato adjunto</h3>
+              <ul class="feature-list tight-list">
+                <li>Autoriza el uso de medios telematicos y electronicos para impartir ordenes de negociacion.</li>
+                <li>Permite instrucciones via aplicativo, web, tablet, celular y correo institucional.</li>
+                <li>Establece horario operativo de 08:30 a 17:00.</li>
+                <li>Exige actualizacion de datos, custodia de credenciales y trazabilidad operativa.</li>
+                <li>Contiene clausulas de proteccion de datos, confidencialidad, origen licito de fondos y terminacion.</li>
+              </ul>
+              <a class="text-link" href="assets/docs/contrato-servicios-electronicos.pdf" target="_blank" rel="noopener">
+                Ver PDF del contrato adjunto
+              </a>
+            </div>
+
+            <form class="stack-form" id="contract-form">
+              <label class="checkbox-line">
+                <input type="checkbox" id="contract-read">
+                <span>Declaro haber leido el contrato comercial de servicios electronicos.</span>
+              </label>
+
+              <label class="checkbox-line">
+                <input type="checkbox" id="contract-consent">
+                <span>Acepto el uso de medios telematicos para la recepcion de ordenes de negociacion y el tratamiento de mis datos conforme al contrato.</span>
+              </label>
+
+              <label>
+                Mecanismo preferido para instrucciones
+                <select id="contract-channel">
+                  <option value="web">Aplicativo / Web</option>
+                  <option value="email">Correo electronico institucional</option>
+                  <option value="mobile">Celular / Tablet</option>
+                </select>
+              </label>
+
+              <label>
+                Comentario o condicion especial
+                <textarea id="contract-notes" rows="5" placeholder="Observacion opcional del cliente"></textarea>
+              </label>
+
+              <button class="primary-btn" type="submit">Aceptar contrato y activar cuenta</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="stage-panel glass-panel" data-stage="profile">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Paso 4</p>
+              <h2>Inicio del expediente</h2>
+            </div>
+            <span class="status-pill">Definicion del cliente y del titulo</span>
+          </div>
+
+          <div class="two-column">
+            <form class="stack-form" id="profile-form">
+              <label>
+                Tipo de cliente
+                <select id="client-type-select">
+                  <option value="pn">Persona natural</option>
+                  <option value="pj">Persona juridica</option>
+                </select>
+              </label>
+
+              <label>
+                Numero de identificacion del titular principal
+                <input type="text" id="main-id-number" class="validate-ec-id" placeholder="Cedula o RUC principal">
+              </label>
+
+              <label>
+                Estado de cuenta SRI / soporte inicial
+                <input type="file" id="sri-statement-input" multiple accept=".pdf,.jpg,.jpeg,.png,.xls,.xlsx">
+              </label>
+
+              <label>
+                Observacion inicial del cliente
+                <textarea id="opening-note" rows="4" placeholder="Ejemplo: deseo vender mi nota esta semana y recibir transferencia a mi cuenta registrada."></textarea>
+              </label>
+            </form>
+
+            <div class="insight-card">
+              <p class="card-kicker">Resumen del expediente</p>
+              <h3>Solicitud en construccion</h3>
+              <div class="metric-stack compact">
+                <div class="metric-line">
+                  <span>Cliente</span>
+                  <strong id="summary-client-name">Pendiente</strong>
+                </div>
+                <div class="metric-line">
+                  <span>Correo</span>
+                  <strong id="summary-client-email">Pendiente</strong>
+                </div>
+                <div class="metric-line">
+                  <span>Tipo de cliente</span>
+                  <strong id="summary-client-type">Persona natural</strong>
+                </div>
+                <div class="metric-line">
+                  <span>Oferta estimada</span>
+                  <strong id="summary-client-offer">$0.00</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="stage-panel glass-panel" data-stage="kyc">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Paso 5</p>
+              <h2>Formulario KYC completo</h2>
+            </div>
+            <span class="status-pill">Persona natural o juridica</span>
+          </div>
+          <div id="kyc-form-container" class="dynamic-form-stack"></div>
+        </section>
+
+        <section class="stage-panel glass-panel" data-stage="crs">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Paso 6</p>
+              <h2>Formulario CRS / FATCA completo</h2>
+            </div>
+            <span class="status-pill">Autocertificacion fiscal</span>
+          </div>
+          <div id="crs-form-container" class="dynamic-form-stack"></div>
+        </section>
+
+        <section class="stage-panel glass-panel" data-stage="documents">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Paso 7</p>
+              <h2>Documentos y destino del dinero</h2>
+            </div>
+            <span class="status-pill">Checklist documental</span>
+          </div>
+
+          <div class="two-column vertical-start">
+            <div class="destination-card">
+              <p class="card-kicker">Destino del dinero</p>
+              <h3>Indica para que necesitas la liquidez</h3>
+              <div class="choice-grid" id="purpose-choice-grid"></div>
+              <label>
+                Otro destino
+                <input type="text" id="other-purpose" placeholder="Describe el destino del dinero">
+              </label>
+            </div>
+
+            <div class="insight-card">
+              <p class="card-kicker">Carga multiple</p>
+              <h3>Como funciona en este prototipo</h3>
+              <ul class="feature-list tight-list">
+                <li>Cada item documental acepta multiples archivos.</li>
+                <li>Los nombres de archivos quedan registrados en el borrador local.</li>
+                <li>La carga binaria real se conectara en la etapa con backend.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div id="document-checklist-container" class="dynamic-form-stack"></div>
+        </section>
+
+        <section class="stage-panel glass-panel" data-stage="review">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Paso 8</p>
+              <h2>Revision final y envio a cumplimiento</h2>
+            </div>
+            <span class="status-pill">Preapertura de cuenta</span>
+          </div>
+
+          <div class="two-column">
+            <div class="insight-card">
+              <p class="card-kicker">Resumen final</p>
+              <h3>Checklist de preparacion</h3>
+              <div id="review-summary" class="review-stack"></div>
+              <button class="primary-btn" type="button" id="submit-to-compliance-button">Enviar a cumplimiento BANRIO</button>
+            </div>
+
+            <div class="email-preview">
+              <div class="email-preview-head">
+                <strong>Correo al responsable de cumplimiento</strong>
+                <a class="text-link" id="compliance-email-link" href="#">Abrir borrador</a>
+              </div>
+              <p id="compliance-email-subject">El correo se generara al enviar el expediente.</p>
+              <textarea id="compliance-email-body" rows="14" readonly></textarea>
+            </div>
+          </div>
+        </section>
+
+        <div class="sticky-actions glass-panel">
+          <button class="ghost-btn" type="button" id="prev-stage-button">Anterior</button>
+          <button class="secondary-btn" type="button" id="next-stage-button">Siguiente</button>
+        </div>
+      </section>
+
+      <aside class="workspace-side">
+        <section class="glass-panel side-panel">
+          <p class="card-kicker">Actividad</p>
+          <h3>Eventos del expediente</h3>
+          <ul class="activity-feed" id="activity-feed"></ul>
+        </section>
+
+        <section class="glass-panel side-panel">
+          <p class="card-kicker">Validaciones</p>
+          <h3>Controles en el front</h3>
+          <ul class="feature-list tight-list" id="validation-feed">
+            <li>Validacion de cedula ecuatoriana en campos de 10 digitos.</li>
+            <li>Guardado parcial de formularios y preferencias del cliente.</li>
+            <li>Separacion de ruta PN / PJ con formularios completos.</li>
+            <li>Preparacion de correos de cotizacion y cumplimiento.</li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="assets/js/customer-app.js"></script>
+</body>
+</html>
